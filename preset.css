@@ -1,0 +1,72 @@
+/* Preset Grid */
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    margin-top: 10px;
+}
+
+.preset-card {
+    background: #FAFAFA;
+    border: 2px solid #E0E0E0;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.preset-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: #FFCDD2;
+}
+
+.preset-card.selected {
+    background: linear-gradient(135deg, #FFEBEE, #FFFFFF);
+    border-color: var(--red-primary);
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.15);
+}
+
+.preset-card.selected::before {
+    content: '✓';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--red-primary);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preset-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.preset-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.preset-name {
+    font-weight: 700;
+    color: var(--red-dark);
+    font-size: 1rem;
+}
+
+.preset-range {
+    font-size: 0.85rem;
+    color: #757575;
+    margin-top: 2px;
+}

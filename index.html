@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧧 Lì Xì Tết 2026 - Mừng Xuân Phát Lộc</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="preset.css">
+    <link rel="stylesheet" href="room-list.css">
+    <link rel="stylesheet" href="toast.css">
+</head>
+
+<body>
+    <!-- Fireworks Container -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🧧 Lì Xì Tết 2026</h1>
+            <p class="subtitle">Chúc Xuân Bính Ngọ - An Khang Thịnh Vượng</p>
+            <button class="sound-toggle" id="soundToggle">🔊</button>
+        </header>
+
+        <!-- Home Screen -->
+        <div class="screen active" id="homeScreen">
+            <div class="welcome-card">
+                <h2>Chào Mừng Năm Mới! 🎊</h2>
+                <p>Tạo phòng lì xì để tặng các cháu yêu hoặc tiếp tục phòng cũ.</p>
+                <button class="btn btn-primary btn-large" id="createRoomBtn">
+                    🎁 Tạo Phòng Lì Xì Mới
+                </button>
+
+                <div class="room-list-container" id="roomListContainer" style="display: none; margin-top: 30px;">
+                    <h3>📂 Danh Sách Phòng Đang Mở</h3>
+                    <div class="room-list" id="roomList">
+                        <!-- Room items will be injected here via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Room Screen -->
+        <div class="screen" id="createRoomScreen">
+            <button class="btn-back" id="backToHome">← Quay lại</button>
+
+            <div class="form-card">
+                <h2>🎊 Tạo Phòng Lì Xì</h2>
+
+                <div class="form-group">
+                    <label for="roomName">Tên Phòng</label>
+                    <input type="text" id="roomName" placeholder="VD: Tết 2026 - Gia Đình">
+                </div>
+
+                <div class="form-group">
+                    <label for="envelopeCount">Số Lượng Bao Lì Xì</label>
+                    <input type="number" id="envelopeCount" min="1" max="50" value="10">
+                </div>
+
+                <div class="form-group">
+                    <label>Cách Chia Tiền</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="moneyMode" value="equal" checked>
+                            <span>
+                                <strong>Chia Đều</strong>
+                                <small>Mỗi bao số tiền bằng nhau</small>
+                            </span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="moneyMode" value="random">
+                            <span>
+                                <strong>Ngẫu Nhiên</strong>
+                                <small>Số tiền trong khoảng min-max</small>
+                            </span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="moneyMode" value="preset">
+                            <span>
+                                <strong>Preset</strong>
+                                <small>Chọn mẫu có sẵn</small>
+                            </span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="moneyMode" value="custom">
+                            <span>
+                                <strong>Tự Nhập</strong>
+                                <small>Nhập tiền từng bao</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Equal Mode -->
+                <div class="mode-config" id="equalConfig">
+                    <div class="form-group">
+                        <label for="totalAmount">Tổng Số Tiền (VNĐ)</label>
+                        <input type="number" id="totalAmount" min="0" step="1000" value="1000000">
+                    </div>
+                </div>
+
+                <!-- Random Mode -->
+                <div class="mode-config" id="randomConfig" style="display: none;">
+                    <div class="form-group">
+                        <label for="minAmount">Số Tiền Tối Thiểu (VNĐ)</label>
+                        <input type="number" id="minAmount" min="0" step="1000" value="20000">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxAmount">Số Tiền Tối Đa (VNĐ)</label>
+                        <input type="number" id="maxAmount" min="0" step="1000" value="200000">
+                    </div>
+                </div>
+
+                <!-- Preset Mode -->
+                <div class="mode-config" id="presetConfig" style="display: none;">
+                    <div class="form-group">
+                        <label>Chọn Mẫu</label>
+                        <label>Chọn Mẫu Lì Xì</label>
+                        <div class="preset-grid" id="presetGrid">
+                            <div class="preset-card selected" data-value="basic">
+                                <div class="preset-icon">🌱</div>
+                                <div class="preset-info">
+                                    <div class="preset-name">Cơ Bản</div>
+                                    <div class="preset-range">20k - 50k</div>
+                                </div>
+                            </div>
+                            <div class="preset-card" data-value="standard">
+                                <div class="preset-icon">🧧</div>
+                                <div class="preset-info">
+                                    <div class="preset-name">Tiêu Chuẩn</div>
+                                    <div class="preset-range">50k - 100k</div>
+                                </div>
+                            </div>
+                            <div class="preset-card" data-value="premium">
+                                <div class="preset-icon">💎</div>
+                                <div class="preset-info">
+                                    <div class="preset-name">Cao Cấp</div>
+                                    <div class="preset-range">100k - 200k</div>
+                                </div>
+                            </div>
+                            <div class="preset-card" data-value="vip">
+                                <div class="preset-icon">👑</div>
+                                <div class="preset-info">
+                                    <div class="preset-name">VIP Pro</div>
+                                    <div class="preset-range">200k - 500k</div>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="presetSelect" value="basic">
+                    </div>
+                </div>
+
+                <!-- Custom Mode -->
+                <div class="mode-config" id="customConfig" style="display: none;">
+                    <div class="form-group">
+                        <label>Nhập Tiền Từng Bao</label>
+                        <div id="customAmountsContainer"></div>
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="preview-section">
+                    <h3>📊 Xem Trước</h3>
+                    <div class="preview-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Số Bao:</span>
+                            <span class="stat-value" id="previewCount">10</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Tổng Tiền:</span>
+                            <span class="stat-value" id="previewTotal">1,000,000 VNĐ</span>
+                        </div>
+                    </div>
+                    <div id="previewList" class="preview-list"></div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="confirmCreateRoom">
+                    ✨ Tạo Phòng và Xem Hiệu Ứng
+                </button>
+            </div>
+        </div>
+
+        <!-- Room Screen -->
+        <div class="screen" id="roomScreen">
+            <div class="room-header">
+                <div class="room-header-main">
+                    <h2 id="roomTitle">Phòng Lì Xì</h2>
+                    <button class="btn-switch-room" id="switchRoomBtn" title="Đổi phòng khác">
+                        📂 <span>Đổi Phòng</span>
+                    </button>
+                </div>
+                <div class="room-stats">
+                    <span id="remainingEnvelopes">10/10 bao còn lại</span>
+                </div>
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" id="drawModeBtn">🎁 Rút Lì Xì</button>
+                <button class="mode-btn" id="wheelModeBtn">🎡 Vòng Quay</button>
+            </div>
+
+            <!-- Draw Mode -->
+            <div class="mode-container active" id="drawMode">
+                <div class="name-input-section">
+                    <input type="text" id="recipientName" placeholder="Nhập tên của bạn" class="input-large">
+                    <button class="btn btn-primary btn-large" id="drawBtn">🎁 Rút Lì Xì</button>
+                </div>
+
+                <div class="envelopes-grid" id="envelopesGrid"></div>
+            </div>
+
+            <!-- Wheel Mode -->
+            <div class="mode-container" id="wheelMode">
+                <div class="name-input-section">
+                    <input type="text" id="wheelRecipientName" placeholder="Nhập tên của bạn" class="input-large">
+                    <button class="btn btn-primary btn-large" id="spinBtn">🎡 Quay Thưởng</button>
+                </div>
+
+                <div class="wheel-container">
+                    <div class="wheel-pointer">▼</div>
+                    <div class="wheel" id="wheel"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="resetRoomBtn">🔄 Tạo Phòng Mới</button>
+
+            <!-- Recipients List -->
+            <div class="recipients-section">
+                <h3>📋 Danh Sách Đã Nhận</h3>
+                <div id="recipientsList" class="recipients-list"></div>
+            </div>
+        </div>
+
+        <!-- Brand Signature -->
+        <div class="brand-signature">
+            <span class="brand-sparkle">✨</span>
+            Created by <span class="brand-name">Vync</span>
+            <span class="brand-sparkle">✨</span>
+        </div>
+    </div>
+
+    <!-- Modal for Envelope Opening -->
+    <div class="modal" id="openingModal">
+        <div class="modal-content">
+            <div class="envelope-animation" id="envelopeAnimation">
+                <div class="envelope">
+                    <div class="envelope-lid"></div>
+                    <div class="envelope-body"></div>
+                </div>
+            </div>
+            <div class="money-container" id="moneyContainer"></div>
+            <div class="result-display" id="resultDisplay" style="display: none;">
+                <h2>🎉 Chúc Mừng!</h2>
+                <p class="recipient-name" id="modalRecipientName"></p>
+                <p class="amount-display" id="modalAmount"></p>
+                <button class="btn btn-primary" id="closeModal">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div class="modal confirm-modal" id="confirmModal">
+        <div class="modal-content confirm-content">
+            <div class="confirm-header">
+                <div class="confirm-icon">🧧</div>
+                <h2 id="confirmTitle">Xác Nhận</h2>
+            </div>
+            <div class="confirm-body">
+                <p id="confirmMessage">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+            </div>
+            <div class="confirm-footer">
+                <button class="btn btn-secondary" id="confirmCancel">Hủy Bỏ</button>
+                <button class="btn btn-primary" id="confirmOk">Đồng Ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Switch Room Modal -->
+    <div class="modal" id="switchRoomModal">
+        <div class="modal-content switch-modal-content">
+            <div class="switch-header">
+                <h2>📂 Đổi Phòng Nhanh</h2>
+                <button class="close-switch" id="closeSwitchModal">&times;</button>
+            </div>
+            <div class="switch-body">
+                <div id="quickRoomList" class="quick-room-list">
+                    <!-- Dynamic room list -->
+                </div>
+            </div>
+            <div class="switch-footer">
+                <button class="btn btn-secondary btn-full" id="backToHomeFromSwitch">
+                    🏠 Quay Về Trang Chủ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
